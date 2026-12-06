@@ -1,7 +1,7 @@
 package com.exwater.client.visual;
 
 import com.exwater.config.ModConfig;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.Vec3d;
@@ -22,7 +22,7 @@ public final class TrajectoryRenderer {
             if (distance < closestDistance) { closestDistance = distance; closest = projectile; }
         }
         if (closest == null) return;
-        Vec3d pos = closest.getPos();
+        Vec3d pos = new Vec3d(closest.getX(), closest.getY(), closest.getZ());
         Vec3d velocity = closest.getVelocity();
         for (int i = 0; i < ModConfig.TRAJECTORY_PREDICTION_STEPS; i++) {
             trajectoryPoints.add(pos);
