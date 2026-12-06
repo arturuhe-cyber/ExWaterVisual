@@ -1,7 +1,7 @@
 package com.exwater.client.event;
 
 import com.exwater.ExWaterClient;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
 
 public final class ClientEventHandler {
