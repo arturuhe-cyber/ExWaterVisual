@@ -18,8 +18,8 @@ public final class ClientPlayerInteractionMixin {
     @Inject(method = "attackEntity", at = @At("HEAD"))
     private void exwater$onAttack(ClientPlayerEntity player, Entity entity, CallbackInfo callback) {
         if (entity instanceof LivingEntity) {
-            ExWaterClient.getHitParticleRenderer().addHitParticle(entity.getPos(), false);
-            ExWaterClient.getDamageNumberRenderer().addDamageNumber(entity.getPos().add(0, entity.getHeight(), 0), 5.0f, false);
+            ExWaterClient.getHitParticleRenderer().addHitParticle(new Vec3d(entity.getX(), entity.getY(), entity.getZ()), false);
+            ExWaterClient.getDamageNumberRenderer().addDamageNumber(new Vec3d(entity.getX(), entity.getY(), entity.getZ()).add(0, entity.getHeight(), 0), 5.0f, false);
         }
     }
 
