@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "exwater",
+  "version": "${version}",
+  "name": "ExWater",
+  "description": "A glassmorphism visual client for Minecraft 1.21.11.",
+  "authors": ["ExWater Team"],
+  "contact": {
+    "sources": "https://github.com/"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.exwater.ExWaterClient"]
+  },
+  "mixins": ["exwater.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
