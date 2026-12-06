@@ -1,7 +1,7 @@
 package com.exwater.client.visual;
 
 import com.exwater.config.ModConfig;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
