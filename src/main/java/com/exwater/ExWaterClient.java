@@ -10,7 +10,9 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.minecraft.client.option.KeyBinding.Category;
+import net.minecraft.util.Identifier;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
@@ -39,7 +41,7 @@ public final class ExWaterClient implements ClientModInitializer {
 
         clickGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.exwater.click_gui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT,
-            "category.exwater"
+            Category.create(Identifier.of(MOD_ID, "exwater"))
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -48,7 +50,7 @@ public final class ExWaterClient implements ClientModInitializer {
                 client.setScreen(new ExWaterScreen());
             }
         });
-        WorldRenderEvents.END.register(handler::onWorldRenderEnd);
+        WorldRenderEvents.END_MAIN.register(handler::onWorldRenderEnd);
         HudRenderCallback.EVENT.register((drawContext, tickDelta) ->
             ExWaterScreen.renderHud(drawContext, tickDelta)
         );
