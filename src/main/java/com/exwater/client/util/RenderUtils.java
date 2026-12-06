@@ -16,8 +16,8 @@ public final class RenderUtils {
         float b = (color & 255) / 255f;
         Vector3f s = new Vector3f((float) start.x, (float) start.y, (float) start.z);
         Vector3f e = new Vector3f((float) end.x, (float) end.y, (float) end.z);
-        consumer.vertex(matrix, s.x, s.y, s.z).color(r, g, b, a).next();
-        consumer.vertex(matrix, e.x, e.y, e.z).color(r, g, b, a).next();
+        consumer.vertex(matrix, s.x, s.y, s.z).color((int) (r * 255), (int) (g * 255), (int) (b * 255), (int) (a * 255));
+        consumer.vertex(matrix, e.x, e.y, e.z).color((int) (r * 255), (int) (g * 255), (int) (b * 255), (int) (a * 255));
     }
 
     public static int hexToARGB(String hex) {
